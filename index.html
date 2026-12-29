@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motta Tech | Assistência Técnica & Performance em Belém - PA</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron/Space Grotesk para toque tech -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            bg: '#09090b',
+                            surface: '#111827',
+                            card: 'rgba(17, 24, 39, 0.72)',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(6, 182, 212, 0.25)',
+                        'neon-strong': '0 0 30px rgba(6, 182, 212, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f3f4f6;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.06) 0%, transparent 35%),
+                linear-gradient(to bottom, #09090b 0%, #0d1117 100%);
+        }
+
+        /* Efeito de grade sutil estilo cyberpunk no fundo */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.14);
+            transform: translateY(-2px);
+        }
+
+        /* Customização do ícone de calendário nos navegadores */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(5) hue-rotate(155deg);
+            cursor: pointer;
+        }
+
+        /* Animação sutil de pulso para badge de status */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-grid min-h-screen flex flex-col">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 p-[1px] shadow-neon group-hover:shadow-neon-strong transition">
+                    <div class="w-full h-full bg-[#09090b] rounded-[11px] flex items-center justify-center">
+                        <!-- Ícone CPU SVG -->
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                            <rect x="10" y="10" width="4" height="4" class="fill-cyan-400/30"></rect>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl tracking-tight text-white">Motta<span class="text-cyan-400">Tech</span></span>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-widest text-gray-400 -mt-1">Belém • PA</span>
+                </div>
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#servicos" class="hover:text-cyan-400 transition">Serviços</a>
+                <a href="#agendamento" class="hover:text-cyan-400 transition">Agendamento</a>
+                <a href="#como-funciona" class="hover:text-cyan-400 transition">Como Funciona</a>
+                <a href="#contato" class="hover:text-cyan-400 transition">Contato</a>
+            </nav>
+
+            <!-- Botões Auth + CTA Header -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Área de Autenticação (Desktop/Mobile) -->
+                <div id="auth-nav-guest" class="flex items-center gap-2">
+                    <button type="button" id="open-auth-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-gray-200 hover:text-cyan-300 font-medium text-xs sm:text-sm transition">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Entrar / Cadastrar</span>
+                        <span class="sm:hidden">Entrar</span>
+                    </button>
+                </div>
+
+                <div id="auth-nav-user" class="hidden flex items-center gap-2">
+                    <button type="button" id="open-bookings-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-medium text-xs sm:text-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="hidden lg:inline">Meus Agendamentos</span>
+                        <span class="lg:hidden">Agenda</span>
+                    </button>
+                    <span id="nav-user-name" class="hidden xl:inline text-xs font-medium text-gray-300 max-w-[120px] truncate"></span>
+                    <button type="button" id="logout-btn" title="Sair da conta" class="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-gray-300 hover:text-red-300 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <a href="#agendamento" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold text-sm transition shadow-neon hover:shadow-neon-strong">
+                    <span>Agendar Agora</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:bg-white/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#09090b]/95 px-4 py-4 space-y-3">
+            <a href="#servicos" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Serviços e Preços</a>
+            <a href="#agendamento" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Agendamento Online</a>
+            <a href="#como-funciona" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Como Funciona</a>
+            <a href="#contato" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Contato</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge de Horário -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-500/30 text-xs sm:text-sm font-medium text-cyan-300 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span>Atendimento em Belém - PA • 09h às 17h</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                Assistência Técnica Especializada & <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Performance</span> em Belém - PA
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="mt-6 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Transparência total com preços sugeridos de <strong class="text-gray-200">mão de obra</strong>. Precisa trocar ou fazer upgrade de peças? Orçamos sob medida diretamente via <strong class="text-emerald-400">WhatsApp</strong> de acordo com a sua necessidade.
+            </p>
+
+            <!-- CTAs -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#servicos" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-400 hover:to-emerald-400 text-gray-950 font-bold text-sm sm:text-base transition shadow-neon hover:shadow-neon-strong flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    Ver Tabela de Preços
+                </a>
+                <a href="#agendamento" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card text-white hover:text-cyan-300 font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Agendar Serviço
+                </a>
+            </div>
+
+            <!-- Destaques rápidos -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <p class="font-display font-bold text-xl text-cyan-400">100%</p>
+                    <p class="text-xs text-gray-400 mt-1">Preço Transparente</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <p class="font-display font-bold text-xl text-emerald-400">09h–17h</p>
+                    <p class="text-xs text-gray-400 mt-1">Horário de Atendimento</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <p class="font-display font-bold text-xl text-cyan-400">PC & Note</p>
+                    <p class="text-xs text-gray-400 mt-1">Gamer e Escritório</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <p class="font-display font-bold text-xl text-emerald-400">WhatsApp</p>
+                    <p class="text-xs text-gray-400 mt-1">Orçamento de Peças</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TABELA DE PREÇOS ================= -->
+    <section id="servicos" class="py-16 sm:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Tabela de Preços</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Serviços & Mão de Obra</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Escolha o serviço desejado abaixo para pré-selecionar automaticamente no formulário de agendamento.</p>
+            </div>
+
+            <!-- Aviso Importante sobre Peças -->
+            <div class="mb-10 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-4xl mx-auto">
+                <div class="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-cyan-100 leading-relaxed">
+                    <strong class="text-white">Aviso Importante:</strong> Os valores abaixo referem-se apenas à <strong>mão de obra</strong>. Peças para substituição ou upgrade (SSD, Memória RAM, Fonte, Tela, Teclado, etc.) são <strong>orçadas sob medida via WhatsApp</strong> no momento da compra.
+                </p>
+            </div>
+
+            <!-- Grid de Serviços (renderizado via JS) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Cards inseridos dinamicamente pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section id="como-funciona" class="py-16 sm:py-24 border-t border-white/5 bg-[#0b0f17]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Passo a Passo</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Como Funciona</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Simples, rápido e sem burocracia. Do agendamento à entrega do equipamento testado.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Passo 1 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center font-display font-bold text-cyan-400 text-lg mb-4">01</div>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Escolha e Agende</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Selecione o serviço na tabela acima e escolha o melhor dia e horário entre <span class="text-gray-200">09h e 17h</span>.</p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-display font-bold text-emerald-400 text-lg mb-4">02</div>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Confirmação no WhatsApp</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Recebo seu pedido na hora, confirmo o horário e passo o <span class="text-gray-200">orçamento de peças</span> caso seja necessário.</p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center font-display font-bold text-cyan-400 text-lg mb-4">03</div>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Execução Técnica</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Diagnóstico preciso e serviço executado com qualidade, limpeza técnica e transparência total.</p>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="glass-card rounded-2xl p-6 relative">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-display font-bold text-emerald-400 text-lg mb-4">04</div>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Pronto e Testado</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Seu PC ou notebook é devolvido <span class="text-gray-200">testado e otimizado</span>, pronto para uso com máxima performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= AGENDAMENTO ONLINE ================= -->
+    <section id="agendamento" class="py-16 sm:py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Agendamento Online</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Reserve Seu Horário</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Preencha os dados abaixo e confirme diretamente pelo WhatsApp com a mensagem já pronta.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Formulário -->
+                <form id="booking-form" class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <!-- Aviso sutil sobre cadastro opcional -->
+                    <div id="booking-auth-hint" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-xs text-gray-300">
+                        <span>Você pode agendar normalmente como convidado, sem precisar criar conta.</span>
+                        <button type="button" id="hint-open-auth-btn" class="text-cyan-400 hover:text-cyan-300 font-semibold whitespace-nowrap text-left sm:text-right">
+                            Entrar / Cadastrar (Opcional) →
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-name" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Nome Completo *</label>
+                            <input type="text" id="client-name" required placeholder="Ex.: João Silva"
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="client-whatsapp" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Seu WhatsApp *</label>
+                            <input type="tel" id="client-whatsapp" required placeholder="Ex.: (91) 98888-7777"
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-email" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">E-mail (Opcional)</label>
+                            <input type="email" id="client-email" placeholder="seuemail@exemplo.com"
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="client-neighborhood" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Bairro / Região (Belém) *</label>
+                            <input type="text" id="client-neighborhood" required placeholder="Ex.: Souza, Marco, Nazaré..."
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="service-select" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Serviço Desejado *</label>
+                            <select id="service-select" required
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white outline-none transition">
+                                <!-- Opções preenchidas via JS -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="device-type" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Tipo de Equipamento *</label>
+                            <select id="device-type" required
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white outline-none transition">
+                                <option value="Notebook">Notebook</option>
+                                <option value="PC Desktop">PC Desktop</option>
+                                <option value="PC Gamer">PC Gamer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="booking-date" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Data Desejada *</label>
+                            <input type="date" id="booking-date" required
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white outline-none transition">
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Horário (09h às 17h) *</label>
+                            <select id="booking-time" required
+                                class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white outline-none transition">
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="booking-notes" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase tracking-wider">Observações / Problema / Peças p/ Orçar</label>
+                        <textarea id="booking-notes" rows="3" placeholder="Ex.: Meu notebook está desligando sozinho / Preciso orçar um SSD de 512GB..."
+                            class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Caixa de erro/sucesso customizada (sem alert) -->
+                    <div id="form-feedback" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+                    <button type="submit" id="submit-booking-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-gray-950 font-bold text-sm sm:text-base transition shadow-neon hover:shadow-neon-strong flex items-center justify-center gap-2.5">
+                        <!-- Ícone WhatsApp SVG -->
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.033l-1.495 5.458 5.595-1.467c1.908 1.253 4.19 1.976 6.616 1.976 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                        </svg>
+                        <span>Confirmar Agendamento</span>
+                    </button>
+
+                    <!-- Ação pós-confirmação para abrir o WhatsApp -->
+                    <div id="post-booking-whatsapp" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center space-y-3">
+                        <p class="text-sm text-emerald-200 font-medium">✅ Agendamento registrado! Agora finalize enviando a mensagem no WhatsApp:</p>
+                        <a id="whatsapp-final-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-sm transition">
+                            Abrir WhatsApp Agora
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Live Summary Preview -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/25 lg:sticky lg:top-28">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                        <h3 class="font-display font-bold text-lg text-white">Resumo do Agendamento</h3>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Ao vivo</span>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between gap-4">
+                            <span class="text-gray-400">Serviço:</span>
+                            <span id="summary-service" class="text-white font-medium text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-gray-400">Equipamento:</span>
+                            <span id="summary-device" class="text-gray-200 font-medium text-right">Notebook</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-gray-400">Data e Horário:</span>
+                            <span id="summary-datetime" class="text-cyan-300 font-medium text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-gray-400">Bairro:</span>
+                            <span id="summary-neighborhood" class="text-gray-200 font-medium text-right">Belém - PA</span>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-white/10 flex items-baseline justify-between">
+                            <span class="text-gray-300 font-medium">Mão de obra estimada:</span>
+                            <span id="summary-price" class="font-display font-bold text-2xl text-emerald-400">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 rounded-xl bg-white/5 border border-white/10 p-4 text-xs text-gray-300 leading-relaxed">
+                        💡 <strong class="text-white">Lembrete:</strong> Peças de reposição ou upgrade (SSD, RAM, fontes, etc.) são orçadas separadamente pelo WhatsApp conforme o modelo do seu equipamento.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER / CONTATO ================= -->
+    <footer id="contato" class="mt-auto border-t border-white/10 bg-[#050507] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                        <span class="font-display font-bold text-xl text-white">Motta<span class="text-cyan-400">Tech</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Assistência Técnica em Computadores e Notebooks • Belém - PA</p>
+                    <p class="text-xs text-gray-500 mt-1">Atendimento: Segunda a Sábado • 09h às 17h</p>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-sm text-gray-300 font-medium">Desenvolvido por <span class="text-cyan-400 font-semibold">Eduardo Motta</span></p>
+                    <p class="text-xs text-gray-500 mt-1">Copyright © 2026 Motta Tech. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // ============================================================
+        // CONFIGURAÇÃO DO WHATSAPP (EDUARDO MOTTA)
+        // Substitua pelo seu número real com DDI (55) + DDD (91) + número
+        // Exemplo: "5591988887777"
+        // ============================================================
+        const WHATSAPP_NUMBER = "5591982079997";
+
+        // Lista de serviços com preços sugeridos (somente mão de obra)
+        const SERVICES = [
+            {
+                id: "formatacao",
+                title: "Formatação Completa",
+                desc: "Windows 10/11 + Drivers atualizados + Backup básico de arquivos.",
+                price: "R$ 100,00",
+                tag: "Mais procurado",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`
+            },
+            {
+                id: "limpeza",
+                title: "Limpeza Preventiva + Pasta Térmica",
+                desc: "Higienização interna completa e troca de pasta térmica (PC ou Notebook).",
+                price: "R$ 120,00",
+                tag: "Recomendado",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />`
+            },
+            {
+                id: "otimizacao",
+                title: "Otimização de Sistema",
+                desc: "Ajustes avançados no Windows para máxima fluidez em jogos e produtividade no dia a dia.",
+                price: "R$ 80,00",
+                tag: "Performance",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />`,
+                details: [
+                    "Debloat e remoção de bloatwares e apps nativos inúteis",
+                    "Limpeza profunda de arquivos temporários, cache e logs",
+                    "Desativação de programas na inicialização e serviços em 2º plano",
+                    "Atualização de drivers, chipset e BIOS (quando aplicável)",
+                    "Ajuste de plano de energia, desempenho e latência p/ jogos e trabalho",
+                    "Verificação básica de integridade do sistema (SFC / DISM)"
+                ]
+            },
+            {
+                id: "upgrade",
+                title: "Instalação / Upgrade SSD ou RAM",
+                desc: "Instalação física + clonagem ou instalação limpa do sistema.",
+                price: "R$ 90,00",
+                tag: "Upgrade",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />`
+            },
+            {
+                id: "montagem",
+                title: "Montagem de PC Gamer / Workstation",
+                desc: "Montagem profissional completa com organização de cabos (Cable Management).",
+                price: "R$ 180,00",
+                tag: "PC Gamer",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />`
+            },
+            {
+                id: "diagnostico",
+                title: "Diagnóstico Técnico Completo",
+                desc: "Identificação precisa do defeito com laudo claro. Valor abatido se fechar o serviço.",
+                price: "R$ 50,00",
+                tag: "Abatível",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />`,
+                details: [
+                    "Análise visual e checagem de conexões internas",
+                    "Teste de saúde e velocidade de SSD/HD via S.M.A.R.T.",
+                    "Teste de memória RAM contra erros e instabilidades",
+                    "Monitoramento de temperaturas sob carga (CPU e GPU)",
+                    "Teste de estabilidade e voltagens da fonte de alimentação",
+                    "Verificação de drivers e erros críticos do Windows",
+                    "Entrega de laudo técnico com orçamento transparente"
+                ]
+            },
+            {
+                id: "virus",
+                title: "Remoção de Vírus e Malware",
+                desc: "Varredura profunda, limpeza de ameaças e reforço básico de segurança.",
+                price: "R$ 70,00",
+                tag: "Segurança",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
+            },
+            {
+                id: "troca_pecas",
+                title: "Troca de Peças",
+                desc: "Fonte, Placa de Vídeo, Tela, Teclado, etc. (somente mão de obra).",
+                price: "A partir de R$ 80,00",
+                tag: "Sob medida",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />`
+            }
+        ];
+
+        // Referências do DOM
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceSelect = document.getElementById('service-select');
+        const deviceSelect = document.getElementById('device-type');
+        const bookingDate = document.getElementById('booking-date');
+        const bookingTime = document.getElementById('booking-time');
+        const clientNeighborhood = document.getElementById('client-neighborhood');
+        const bookingForm = document.getElementById('booking-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        // Resumo ao vivo
+        const summaryService = document.getElementById('summary-service');
+        const summaryDevice = document.getElementById('summary-device');
+        const summaryDateTime = document.getElementById('summary-datetime');
+        const summaryNeighborhood = document.getElementById('summary-neighborhood');
+        const summaryPrice = document.getElementById('summary-price');
+
+        // Define a data mínima como hoje
+        const todayISO = new Date().toISOString().split('T')[0];
+        bookingDate.min = todayISO;
+        bookingDate.value = todayISO;
+
+        // Formata data YYYY-MM-DD para DD/MM/YYYY
+        function formatDateBR(isoDate) {
+            if (!isoDate) return '-';
+            const [year, month, day] = isoDate.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        // Renderiza os cards de serviços e preenche o dropdown
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            serviceSelect.innerHTML = '';
+
+            SERVICES.forEach((service) => {
+                // Bloco expansível opcional para serviços com checklist detalhado
+                const detailsHtml = service.details ? `
+                    <div class="mb-5">
+                        <button type="button" class="toggle-details-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/15 border border-cyan-500/25 text-xs font-semibold text-cyan-300 transition" aria-expanded="false">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                                Ver o que inclui
+                            </span>
+                            <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="details-panel hidden mt-2.5 rounded-xl bg-[#09090b]/75 border border-white/10 p-3.5">
+                            <ul class="space-y-2 text-xs text-gray-300 leading-relaxed">
+                                ${service.details.map(item => `
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                ` : '';
+
+                // Cria card
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-6 flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                ${service.icon}
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-300">
+                            ${service.tag}
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white leading-snug">${service.title}</h3>
+                    <p class="text-sm text-gray-400 mt-2 ${service.details ? 'mb-4' : 'mb-6'} flex-grow leading-relaxed">${service.desc}</p>
+                    ${detailsHtml}
+                    <div class="pt-4 border-t border-white/10 mt-auto">
+                        <div class="mb-4">
+                            <span class="block text-[11px] uppercase tracking-wider text-gray-500">Mão de obra</span>
+                            <span class="font-display font-bold text-xl text-emerald-400">${service.price}</span>
+                        </div>
+                        <button type="button" data-service-id="${service.id}" class="select-service-btn w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 text-cyan-300 hover:text-gray-950 border border-cyan-500/30 hover:border-cyan-400 font-semibold text-sm transition flex items-center justify-center gap-2">
+                            Selecionar / Agendar
+                        </button>
+                    </div>
+                `;
+                servicesGrid.appendChild(card);
+
+                // Adiciona opção no dropdown
+                const option = document.createElement('option');
+                option.value = service.id;
+                option.textContent = `${service.title} (${service.price})`;
+                serviceSelect.appendChild(option);
+            });
+
+            // Opção extra: Outro / Orçamento de Peças
+            const extraOption = document.createElement('option');
+            extraOption.value = 'outro';
+            extraOption.textContent = 'Outro / Orçamento de Peças';
+            serviceSelect.appendChild(extraOption);
+
+            // Eventos dos botões nos cards
+            document.querySelectorAll('.select-service-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-service-id');
+                    serviceSelect.value = id;
+                    updateSummary();
+                    document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Eventos dos accordions "Ver o que inclui"
+            document.querySelectorAll('.toggle-details-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const panel = btn.nextElementSibling;
+                    const chevron = btn.querySelector('.chevron-icon');
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+                    btn.setAttribute('aria-expanded', String(!isExpanded));
+                    panel.classList.toggle('hidden');
+                    chevron.classList.toggle('rotate-180');
+                });
+            });
+        }
+
+        // Atualiza o painel de resumo ao vivo
+        function updateSummary() {
+            const selectedId = serviceSelect.value;
+            const serviceObj = SERVICES.find(s => s.id === selectedId);
+
+            if (serviceObj) {
+                summaryService.textContent = serviceObj.title;
+                summaryPrice.textContent = serviceObj.price;
+            } else {
+                summaryService.textContent = 'Outro / Orçamento de Peças';
+                summaryPrice.textContent = 'Sob orçamento';
+            }
+
+            summaryDevice.textContent = deviceSelect.value;
+            summaryDateTime.textContent = `${formatDateBR(bookingDate.value)} às ${bookingTime.value}`;
+            summaryNeighborhood.textContent = clientNeighborhood.value.trim() || 'Belém - PA';
+        }
+
+        // Envia o agendamento para o WhatsApp
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.add('hidden');
+
+            const name = document.getElementById('client-name').value.trim();
+            const neighborhood = clientNeighborhood.value.trim();
+            const serviceObj = SERVICES.find(s => s.id === serviceSelect.value);
+            const serviceName = serviceObj ? serviceObj.title : 'Outro / Orçamento de Peças';
+            const servicePrice = serviceObj ? serviceObj.price : 'Sob orçamento no WhatsApp';
+            const device = deviceSelect.value;
+            const dateBR = formatDateBR(bookingDate.value);
+            const time = bookingTime.value;
+            const notes = document.getElementById('booking-notes').value.trim();
+
+            if (!name || !neighborhood || !bookingDate.value) {
+                formFeedback.textContent = 'Por favor, preencha todos os campos obrigatórios (*).';
+                formFeedback.classList.remove('hidden');
+                return;
+            }
+
+            const messageLines = [
+                `Olá *Motta Tech*! Gostaria de agendar um atendimento:`,
+                ``,
+                `👤 *Nome:* ${name}`,
+                `📍 *Bairro (Belém):* ${neighborhood}`,
+                `💻 *Equipamento:* ${device}`,
+                `🛠️ *Serviço:* ${serviceName}`,
+                `💰 *Mão de obra estimada:* ${servicePrice}`,
+                `📅 *Data:* ${dateBR}`,
+                `⏰ *Horário:* ${time}`,
+            ];
+
+            if (notes) {
+                messageLines.push(`📝 *Observações / Peças:* ${notes}`);
+            }
+
+            messageLines.push(``, `_Ciente de que peças de reposição/upgrade são orçadas separadamente._`);
+
+            const encodedMessage = encodeURIComponent(messageLines.join('\n'));
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Listeners para atualização ao vivo do resumo
+        [serviceSelect, deviceSelect, bookingDate, bookingTime, clientNeighborhood].forEach(el => {
+            el.addEventListener('input', updateSummary);
+            el.addEventListener('change', updateSummary);
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialização
+        renderServices();
+        updateSummary();
+    </script>
+</body>
+</html>
+    <!-- ================= MODAL: ENTRAR / CADASTRAR (OPCIONAL) ================= -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md rounded-2xl p-6 sm:p-7 border border-cyan-500/30 relative">
+            <button type="button" id="close-auth-modal-btn" aria-label="Fechar" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <h3 class="font-display font-bold text-xl text-white">Área do Cliente</h3>
+            <p class="text-xs text-gray-400 mt-1 mb-5">O cadastro é <strong class="text-cyan-300">opcional</strong> e permite acompanhar seus agendamentos em tempo real.</p>
+
+            <!-- Abas -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#09090b]/80 border border-white/10 mb-5">
+                <button type="button" id="tab-login" class="py-2 rounded-lg text-xs font-semibold bg-cyan-500 text-gray-950 transition">Entrar</button>
+                <button type="button" id="tab-register" class="py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition">Criar Conta</button>
+            </div>
+
+            <div id="auth-feedback" class="hidden mb-4 rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+            <!-- Form Login -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-xs font-medium text-gray-300 mb-1">E-mail</label>
+                    <input type="email" id="login-email" required placeholder="seuemail@exemplo.com"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-medium text-gray-300 mb-1">Senha</label>
+                    <input type="password" id="login-password" required placeholder="••••••"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-bold text-sm transition">
+                    Entrar na Conta
+                </button>
+            </form>
+
+            <!-- Form Cadastro -->
+            <form id="register-form" class="hidden space-y-3.5">
+                <div>
+                    <label for="reg-name" class="block text-xs font-medium text-gray-300 mb-1">Nome Completo</label>
+                    <input type="text" id="reg-name" required placeholder="Ex.: Maria Oliveira"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="reg-whatsapp" class="block text-xs font-medium text-gray-300 mb-1">WhatsApp</label>
+                    <input type="tel" id="reg-whatsapp" required placeholder="Ex.: (91) 98888-7777"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="reg-email" class="block text-xs font-medium text-gray-300 mb-1">E-mail</label>
+                    <input type="email" id="reg-email" required placeholder="seuemail@exemplo.com"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label for="reg-password" class="block text-xs font-medium text-gray-300 mb-1">Senha (mínimo 6 caracteres)</label>
+                    <input type="password" id="reg-password" required minlength="6" placeholder="••••••"
+                        class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-sm transition">
+                    Criar Conta Gratuita
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: MEUS AGENDAMENTOS ================= -->
+    <div id="bookings-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl p-6 sm:p-7 border border-emerald-500/30 relative">
+            <button type="button" id="close-bookings-modal-btn" aria-label="Fechar" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="mb-4 pr-8">
+                <h3 class="font-display font-bold text-xl text-white">Meus Agendamentos</h3>
+                <p class="text-xs text-gray-400 mt-1">Histórico sincronizado em tempo real com a Motta Tech.</p>
+            </div>
+
+            <div id="bookings-list" class="overflow-y-auto space-y-3 pr-1 flex-1">
+                <p class="text-sm text-gray-400 text-center py-8">Carregando seus agendamentos...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER / CONTATO ================= -->
+    <footer id="contato" class="mt-auto border-t border-white/10 bg-[#050507] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                        <span class="font-display font-bold text-xl text-white">Motta<span class="text-cyan-400">Tech</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Assistência Técnica em Computadores e Notebooks • Belém - PA</p>
+                    <p class="text-xs text-gray-500 mt-1">Atendimento: Segunda a Sábado • 09h às 17h</p>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-sm text-gray-300 font-medium">Desenvolvido por <span class="text-cyan-400 font-semibold">Eduardo Motta</span> • Motta Tech — Belém, PA</p>
+                    <p class="text-xs text-gray-500 mt-1">Seus dados de cadastro e agendamento são usados exclusivamente para atendimento técnico.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT (COM FIREBASE) ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================
+        // CONFIGURAÇÃO DO FIREBASE (AMBIENTE + FALLBACK WEB.APP)
+        // ============================================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'motta-tech-belem';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                // Substitua pelos dados do seu projeto no Firebase Console caso hospede no seu web.app
+                apiKey: "SUA_API_KEY",
+                authDomain: "SEU_PROJETO.firebaseapp.com",
+                projectId: "SEU_PROJETO",
+                storageBucket: "SEU_PROJETO.firebasestorage.app",
+                messagingSenderId: "000000000000",
+                appId: "1:000000000000:web:000000000000"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Autenticação inicial obrigatória antes de consultas
+        let currentUser = null;
+        let unsubscribeBookings = null;
+
+        (async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.warn("Aviso ao iniciar autenticação automática:", err.message);
+            }
+        })();
+
+        // ============================================================
+        // CONFIGURAÇÃO DO WHATSAPP (EDUARDO MOTTA)
+        // ============================================================
+        const WHATSAPP_NUMBER = "5591999999999";
+
+        // Lista de serviços (8 serviços padrão com preços sugeridos de mão de obra)
+        const SERVICES = [
+            {
+                id: "formatacao",
+                title: "Formatação Completa com Backup",
+                desc: "Windows 10/11 + Drivers atualizados + Backup básico de arquivos.",
+                price: "R$ 100,00",
+                tag: "Mais procurado",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`
+            },
+            {
+                id: "limpeza",
+                title: "Limpeza Física + Troca de Pasta Térmica",
+                desc: "Higienização interna completa e troca de pasta térmica (PC ou Notebook).",
+                price: "R$ 120,00",
+                tag: "Recomendado",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />`
+            },
+            {
+                id: "upgrade",
+                title: "Upgrade de SSD / Memória RAM",
+                desc: "Instalação física + clonagem ou instalação limpa do sistema.",
+                price: "R$ 90,00",
+                tag: "Upgrade",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />`
+            },
+            {
+                id: "montagem",
+                title: "Montagem Completa de PC",
+                desc: "Montagem profissional completa com organização de cabos (Cable Management).",
+                price: "R$ 180,00",
+                tag: "PC Gamer",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />`
+            },
+            {
+                id: "otimizacao",
+                title: "Otimização de Sistema",
+                desc: "Ajustes avançados no Windows para máxima fluidez em jogos e produtividade no dia a dia.",
+                price: "R$ 80,00",
+                tag: "Performance",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />`,
+                details: [
+                    "Debloat e remoção de bloatwares e apps nativos inúteis",
+                    "Limpeza profunda de arquivos temporários, cache e logs",
+                    "Desativação de programas na inicialização e serviços em 2º plano",
+                    "Atualização de drivers, chipset e BIOS (quando aplicável)",
+                    "Ajuste de plano de energia, desempenho e latência p/ jogos e trabalho",
+                    "Verificação básica de integridade do sistema (SFC / DISM)"
+                ]
+            },
+            {
+                id: "diagnostico",
+                title: "Diagnóstico Técnico Completo",
+                desc: "Identificação precisa do defeito com laudo claro. Valor abatido se fechar o serviço.",
+                price: "R$ 50,00",
+                tag: "Abatível",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />`,
+                details: [
+                    "Análise visual e checagem de conexões internas",
+                    "Teste de saúde e velocidade de SSD/HD via S.M.A.R.T.",
+                    "Teste de memória RAM contra erros e instabilidades",
+                    "Monitoramento de temperaturas sob carga (CPU e GPU)",
+                    "Teste de estabilidade e voltagens da fonte de alimentação",
+                    "Verificação de drivers e erros críticos do Windows",
+                    "Entrega de laudo técnico com orçamento transparente"
+                ]
+            },
+            {
+                id: "rede",
+                title: "Configuração de Rede / Wi-Fi",
+                desc: "Configuração de roteador, repetidor, melhoria de sinal e segurança da rede.",
+                price: "R$ 75,00",
+                tag: "Conectividade",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />`
+            },
+            {
+                id: "virus",
+                title: "Remoção de Vírus e Malware",
+                desc: "Varredura profunda, limpeza de ameaças e reforço básico de segurança.",
+                price: "R$ 70,00",
+                tag: "Segurança",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
+            }
+        ];
+
+        // Referências do DOM
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceSelect = document.getElementById('service-select');
+        const deviceSelect = document.getElementById('device-type');
+        const bookingDate = document.getElementById('booking-date');
+        const bookingTime = document.getElementById('booking-time');
+        const clientName = document.getElementById('client-name');
+        const clientWhatsapp = document.getElementById('client-whatsapp');
+        const clientEmail = document.getElementById('client-email');
+        const clientNeighborhood = document.getElementById('client-neighborhood');
+        const bookingForm = document.getElementById('booking-form');
+        const submitBookingBtn = document.getElementById('submit-booking-btn');
+        const formFeedback = document.getElementById('form-feedback');
+        const postBookingWhatsapp = document.getElementById('post-booking-whatsapp');
+        const whatsappFinalLink = document.getElementById('whatsapp-final-link');
+
+        // Elementos de Auth
+        const authNavGuest = document.getElementById('auth-nav-guest');
+        const authNavUser = document.getElementById('auth-nav-user');
+        const navUserName = document.getElementById('nav-user-name');
+        const bookingAuthHint = document.getElementById('booking-auth-hint');
+        const authModal = document.getElementById('auth-modal');
+        const bookingsModal = document.getElementById('bookings-modal');
+        const bookingsList = document.getElementById('bookings-list');
+        const authFeedback = document.getElementById('auth-feedback');
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        // Resumo ao vivo
+        const summaryService = document.getElementById('summary-service');
+        const summaryDevice = document.getElementById('summary-device');
+        const summaryDateTime = document.getElementById('summary-datetime');
+        const summaryNeighborhood = document.getElementById('summary-neighborhood');
+        const summaryPrice = document.getElementById('summary-price');
+
+        // Define a data mínima como hoje
+        const todayISO = new Date().toISOString().split('T')[0];
+        bookingDate.min = todayISO;
+        bookingDate.value = todayISO;
+
+        function formatDateBR(isoDate) {
+            if (!isoDate) return '-';
+            const [year, month, day] = isoDate.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function showFeedback(el, message, isError = false) {
+            el.textContent = message;
+            el.classList.remove('hidden', 'border-red-500/40', 'bg-red-500/10', 'text-red-200', 'border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+            if (isError) {
+                el.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-200');
+            } else {
+                el.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+            }
+        }
+
+        // Renderiza os cards de serviços e preenche o dropdown
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            serviceSelect.innerHTML = '';
+
+            SERVICES.forEach((service) => {
+                const detailsHtml = service.details ? `
+                    <div class="mb-5">
+                        <button type="button" class="toggle-details-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/15 border border-cyan-500/25 text-xs font-semibold text-cyan-300 transition" aria-expanded="false">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                                Ver o que inclui
+                            </span>
+                            <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="details-panel hidden mt-2.5 rounded-xl bg-[#09090b]/75 border border-white/10 p-3.5">
+                            <ul class="space-y-2 text-xs text-gray-300 leading-relaxed">
+                                ${service.details.map(item => `
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✓</span>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-6 flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                ${service.icon}
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-300">
+                            ${service.tag}
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white leading-snug">${service.title}</h3>
+                    <p class="text-sm text-gray-400 mt-2 ${service.details ? 'mb-4' : 'mb-6'} flex-grow leading-relaxed">${service.desc}</p>
+                    ${detailsHtml}
+                    <div class="pt-4 border-t border-white/10 mt-auto">
+                        <div class="mb-4">
+                            <span class="block text-[11px] uppercase tracking-wider text-gray-500">Mão de obra</span>
+                            <span class="font-display font-bold text-xl text-emerald-400">${service.price}</span>
+                        </div>
+                        <button type="button" data-service-id="${service.id}" class="select-service-btn w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-cyan-500 text-cyan-300 hover:text-gray-950 border border-cyan-500/30 hover:border-cyan-400 font-semibold text-sm transition flex items-center justify-center gap-2">
+                            Selecionar / Agendar
+                        </button>
+                    </div>
+                `;
+                servicesGrid.appendChild(card);
+
+                const option = document.createElement('option');
+                option.value = service.id;
+                option.textContent = `${service.title} (${service.price})`;
+                serviceSelect.appendChild(option);
+            });
+
+            const extraOption = document.createElement('option');
+            extraOption.value = 'outro';
+            extraOption.textContent = 'Outro / Orçamento de Peças';
+            serviceSelect.appendChild(extraOption);
+
+            document.querySelectorAll('.select-service-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    serviceSelect.value = btn.getAttribute('data-service-id');
+                    updateSummary();
+                    document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('.toggle-details-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const panel = btn.nextElementSibling;
+                    const chevron = btn.querySelector('.chevron-icon');
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', String(!isExpanded));
+                    panel.classList.toggle('hidden');
+                    chevron.classList.toggle('rotate-180');
+                });
+            });
+        }
+
+        function updateSummary() {
+            const serviceObj = SERVICES.find(s => s.id === serviceSelect.value);
+            summaryService.textContent = serviceObj ? serviceObj.title : 'Outro / Orçamento de Peças';
+            summaryPrice.textContent = serviceObj ? serviceObj.price : 'Sob orçamento';
+            summaryDevice.textContent = deviceSelect.value;
+            summaryDateTime.textContent = `${formatDateBR(bookingDate.value)} às ${bookingTime.value}`;
+            summaryNeighborhood.textContent = clientNeighborhood.value.trim() || 'Belém - PA';
+        }
+
+        // Gerenciamento de estado de autenticação
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (unsubscribeBookings) {
+                unsubscribeBookings();
+                unsubscribeBookings = null;
+            }
+
+            if (user && !user.isAnonymous) {
+                authNavGuest.classList.add('hidden');
+                authNavUser.classList.remove('hidden');
+                bookingAuthHint.classList.add('hidden');
+
+                const displayName = user.displayName || user.email?.split('@')[0] || 'Cliente';
+                navUserName.textContent = displayName;
+                if (!clientName.value) clientName.value = user.displayName || '';
+                if (!clientEmail.value) clientEmail.value = user.email || '';
+
+                // Carrega perfil salvo no Firestore para pré-preencher WhatsApp
+                try {
+                    const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+                    const profileSnap = await getDoc(profileRef);
+                    if (profileSnap.exists()) {
+                        const data = profileSnap.data();
+                        if (data.name && !clientName.value) clientName.value = data.name;
+                        if (data.whatsapp && !clientWhatsapp.value) clientWhatsapp.value = data.whatsapp;
+                        if (data.name) navUserName.textContent = data.name;
+                    }
+                } catch (err) {
+                    console.warn("Não foi possível carregar perfil:", err.message);
+                }
+
+                // Escuta agendamentos em tempo real do usuário logado
+                const userBookingsRef = collection(db, 'artifacts', appId, 'users', user.uid, 'bookings');
+                unsubscribeBookings = onSnapshot(userBookingsRef, (snapshot) => {
+                    const items = [];
+                    snapshot.forEach(docSnap => items.push({ id: docSnap.id, ...docSnap.data() }));
+                    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    renderMyBookings(items);
+                }, (error) => {
+                    console.error("Erro ao ler agendamentos:", error);
+                    bookingsList.innerHTML = `<p class="text-sm text-red-300 text-center py-6">Não foi possível carregar seus agendamentos agora.</p>`;
+                });
+            } else {
+                authNavGuest.classList.remove('hidden');
+                authNavUser.classList.add('hidden');
+                bookingAuthHint.classList.remove('hidden');
+                bookingsList.innerHTML = `<p class="text-sm text-gray-400 text-center py-8">Faça login para visualizar seus agendamentos.</p>`;
+            }
+        });
+
+        function renderMyBookings(items) {
+            if (!items.length) {
+                bookingsList.innerHTML = `<p class="text-sm text-gray-400 text-center py-8">Você ainda não possui agendamentos salvos.</p>`;
+                return;
+            }
+            bookingsList.innerHTML = items.map(item => `
+                <div class="rounded-xl bg-[#09090b]/80 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="font-display font-semibold text-white text-sm sm:text-base">${item.serviceName || 'Serviço'}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">${formatDateBR(item.date)} às ${item.time} • ${item.device || 'Computador'}</p>
+                        ${item.notes ? `<p class="text-xs text-gray-500 mt-1 line-clamp-2">${item.notes}</p>` : ''}
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">${item.status || 'Pendente'}</span>
+                        <span class="font-display font-bold text-sm text-emerald-400">${item.price || 'Sob orçamento'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Eventos dos Modais
+        const openAuthModal = () => {
+            authFeedback.classList.add('hidden');
+            authModal.classList.remove('hidden');
+        };
+        document.getElementById('open-auth-modal-btn').addEventListener('click', openAuthModal);
+        document.getElementById('hint-open-auth-btn').addEventListener('click', openAuthModal);
+        document.getElementById('close-auth-modal-btn').addEventListener('click', () => authModal.classList.add('hidden'));
+
+        document.getElementById('open-bookings-modal-btn').addEventListener('click', () => bookingsModal.classList.remove('hidden'));
+        document.getElementById('close-bookings-modal-btn').addEventListener('click', () => bookingsModal.classList.add('hidden'));
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('bg-cyan-500', 'text-gray-950');
+            tabLogin.classList.remove('text-gray-300');
+            tabRegister.classList.remove('bg-cyan-500', 'text-gray-950');
+            tabRegister.classList.add('text-gray-300');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            authFeedback.classList.add('hidden');
+        });
+
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('bg-cyan-500', 'text-gray-950');
+            tabRegister.classList.remove('text-gray-300');
+            tabLogin.classList.remove('bg-cyan-500', 'text-gray-950');
+            tabLogin.classList.add('text-gray-300');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            authFeedback.classList.add('hidden');
+        });
+
+        // Login com E-mail e Senha
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await signInWithEmailAndPassword(auth, document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
+                showFeedback(authFeedback, 'Login realizado com sucesso!', false);
+                setTimeout(() => authModal.classList.add('hidden'), 600);
+            } catch (err) {
+                showFeedback(authFeedback, 'E-mail ou senha inválidos. Verifique e tente novamente.', true);
+            }
+        });
+
+        // Cadastro com E-mail e Senha + Perfil no Firestore
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const whatsapp = document.getElementById('reg-whatsapp').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'info'), {
+                    name,
+                    whatsapp,
+                    email,
+                    createdAt: new Date().toISOString()
+                });
+                clientName.value = name;
+                clientWhatsapp.value = whatsapp;
+                clientEmail.value = email;
+                showFeedback(authFeedback, 'Conta criada com sucesso!', false);
+                setTimeout(() => authModal.classList.add('hidden'), 700);
+            } catch (err) {
+                showFeedback(authFeedback, 'Não foi possível criar a conta. Verifique se o e-mail já está em uso.', true);
+            }
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await signOut(auth);
+            await signInAnonymously(auth);
+        });
+
+        // Envio do Agendamento -> Salva no Firestore + Gera link do WhatsApp
+        bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formFeedback.classList.add('hidden');
+            postBookingWhatsapp.classList.add('hidden');
+
+            const name = clientName.value.trim();
+            const whatsapp = clientWhatsapp.value.trim();
+            const email = clientEmail.value.trim();
+            const neighborhood = clientNeighborhood.value.trim();
+            const serviceObj = SERVICES.find(s => s.id === serviceSelect.value);
+            const serviceName = serviceObj ? serviceObj.title : 'Outro / Orçamento de Peças';
+            const servicePrice = serviceObj ? serviceObj.price : 'Sob orçamento no WhatsApp';
+            const device = deviceSelect.value;
+            const dateISO = bookingDate.value;
+            const dateBR = formatDateBR(dateISO);
+            const time = bookingTime.value;
+            const notes = document.getElementById('booking-notes').value.trim();
+
+            if (!name || !whatsapp || !neighborhood || !dateISO) {
+                showFeedback(formFeedback, 'Por favor, preencha todos os campos obrigatórios (*).', true);
+                return;
+            }
+
+            const bookingData = {
+                name,
+                whatsapp,
+                email: email || '',
+                neighborhood,
+                device,
+                serviceId: serviceSelect.value,
+                serviceName,
+                price: servicePrice,
+                date: dateISO,
+                time,
+                notes,
+                status: 'Pendente',
+                userId: (currentUser && !currentUser.isAnonymous) ? currentUser.uid : 'convidado',
+                createdAt: new Date().toISOString()
+            };
+
+            submitBookingBtn.disabled = true;
+            submitBookingBtn.classList.add('opacity-70');
+
+            try {
+                if (currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'bookings'), bookingData);
+                    if (!currentUser.isAnonymous) {
+                        await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings'), bookingData);
+                    }
+                }
+            } catch (err) {
+                console.warn("Aviso ao salvar no banco de dados:", err.message);
+            } finally {
+                submitBookingBtn.disabled = false;
+                submitBookingBtn.classList.remove('opacity-70');
+            }
+
+            const messageLines = [
+                `Olá *Motta Tech*! Gostaria de agendar um atendimento:`,
+                ``,
+                `👤 *Nome:* ${name}`,
+                `📱 *WhatsApp:* ${whatsapp}`,
+                `📍 *Bairro (Belém):* ${neighborhood}`,
+                `💻 *Equipamento:* ${device}`,
+                `🛠️ *Serviço:* ${serviceName}`,
+                `💰 *Mão de obra estimada:* ${servicePrice}`,
+                `📅 *Data:* ${dateBR}`,
+                `⏰ *Horário:* ${time}`
+            ];
+            if (notes) messageLines.push(`📝 *Observações / Peças:* ${notes}`);
+            messageLines.push(``, `_Ciente de que peças de reposição/upgrade são orçadas separadamente._`);
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+            whatsappFinalLink.href = whatsappUrl;
+            postBookingWhatsapp.classList.remove('hidden');
+            showFeedback(formFeedback, 'Agendamento salvo com sucesso! Clique no botão abaixo para confirmar no WhatsApp.', false);
+        });
+
+        [serviceSelect, deviceSelect, bookingDate, bookingTime, clientNeighborhood].forEach(el => {
+            el.addEventListener('input', updateSummary);
+            el.addEventListener('change', updateSummary);
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        renderServices();
+        updateSummary();
+    </script>
+</body>
+</html>
