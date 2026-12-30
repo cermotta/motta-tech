@@ -294,7 +294,34 @@
         <div class="glass-card w-full max-w-md rounded-2xl p-6 border border-cyan-500/30 relative">
             <button type="button" id="close-auth-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
             <h3 class="font-display font-bold text-xl text-white mb-3">Área do Cliente</h3>
-            <div id="auth-feedback" class="hidden mb-4 rounded-xl border px-3.5 py-2.5 text-xs"></div>
+            <div id="auth-feedback" class="mt-3 hidden rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-sm text-slate-200"></div>
+<div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-900/80 p-1">
+    <button id="tab-login-btn" type="button" class="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-950">Entrar</button>
+    <button id="tab-signup-btn" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-300">Cadastrar</button>
+</div>
+<form id="auth-form" data-mode="login" class="mt-4 space-y-3">
+    <div id="auth-name-group" class="hidden">
+        <label for="auth-name" class="mb-1 block text-xs font-medium text-slate-300">Nome completo</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="Seu nome" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white">
+    </div>
+    <div>
+        <label for="auth-email" class="mb-1 block text-xs font-medium text-slate-300">E-mail</label>
+        <input id="auth-email" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white">
+    </div>
+    <div>
+        <label for="auth-password" class="mb-1 block text-xs font-medium text-slate-300">Senha</label>
+        <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white">
+    </div>
+    <label id="auth-newsletter-group" class="hidden flex items-start gap-2 pt-1 text-xs text-slate-300">
+        <input id="auth-newsletter" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-500">
+        <span>Receber novidades e orçamentos da Motta Tech por e-mail.</span>
+    </label>
+    <button id="auth-submit-btn" type="submit" class="w-full rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-bold text-slate-950">Entrar</button>
+</form>
+<div id="auth-logged-panel" class="mt-4 hidden space-y-3 rounded-xl border border-cyan-500/20 bg-slate-900/70 p-4">
+    <p id="auth-user-email" class="text-sm font-semibold text-white"></p>
+    <button id="auth-logout-btn" type="button" class="w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-300">Sair da conta</button>
+</div>
             <p class="text-xs text-gray-400">O agendamento via WhatsApp funciona sem login. Ative o Firebase apenas quando quiser salvar histórico na nuvem.</p>
         </div>
     </div>
@@ -527,5 +554,6 @@
     </script>
 </body>
 </html>
+
 
 
