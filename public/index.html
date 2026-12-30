@@ -218,7 +218,13 @@
                         <div>
                             <label for="client-neighborhood" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Bairro / Região (Belém) *</label>
                             <input type="text" id="client-neighborhood" required placeholder="Ex.: Souza, Marco, Nazaré..." class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
-                        </div>
+                        
+  <p id="booking-distance-info" class="mt-1 text-xs text-cyan-300/90"></p>
+</div>
+<div>
+  <label for="booking-address" class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-300">ENDEREÇO (RUA, Nº, COMPLEMENTO) *</label>
+  <input id="booking-address" name="address" type="text" required placeholder="Ex: Av. Júlio César, 120 - Casa" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white">
+</div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -659,8 +665,72 @@
             }
         });
     </script>
+<script>
+(function () {
+    // Ponto de referência base (ajuste se quiser usar outro ponto em Belém)
+    const BASE_ORIGIN = { lat: -1.4045, lon: -48.4585 }; // Souza, Belém - PA
+
+    function haversineKm(a, b) {
+        const R = 6371;
+        const toRad = (v) => (v * Math.PI) / 180;
+        const dLat = toRad(b.lat - a.lat);
+        const dLon = toRad(b.lon - a.lon);
+        const h =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    async function estimateDistanceKm(address, neighborhood) {
+        const query = [address, neighborhood, "Belém", "Pará", "Brasil"].filter(Boolean).join(", ");
+        if (query.length < 10) return null;
+        try {
+            const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(query);
+            const res = await fetch(url, { headers: { "Accept": "application/json" } });
+            if (!res.ok) return null;
+            const data = await res.json();
+            if (!Array.isArray(data) || !data[0]) return null;
+            const dest = { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+            if (Number.isNaN(dest.lat) || Number.isNaN(dest.lon)) return null;
+            return haversineKm(BASE_ORIGIN, dest);
+        } catch {
+            return null;
+        }
+    }
+
+    const addressInput = document.getElementById("booking-address");
+    const infoEl = document.getElementById("booking-distance-info");
+    const neighborhoodInput =
+        document.querySelector('[name*="bairro" i], [id*="bairro" i], [id*="neighborhood" i]') || null;
+
+    let timer = null;
+    window.mottaLastDistanceKm = null;
+
+    function triggerEstimate() {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+            const addr = addressInput?.value.trim() || "";
+            const bairro = neighborhoodInput?.value.trim() || "";
+            if (!addr || !infoEl) return;
+            infoEl.textContent = "Calculando distância estimada...";
+            const km = await estimateDistanceKm(addr, bairro);
+            if (km !== null) {
+                window.mottaLastDistanceKm = km.toFixed(1);
+                infoEl.textContent = `Distância estimada (linha reta a partir de Souza): ~${window.mottaLastDistanceKm} km`;
+            } else {
+                window.mottaLastDistanceKm = null;
+                infoEl.textContent = "Endereço será enviado no WhatsApp para conferência no mapa.";
+            }
+        }, 700);
+    }
+
+    addressInput?.addEventListener("input", triggerEstimate);
+    neighborhoodInput?.addEventListener("input", triggerEstimate);
+})();
+</script>
 </body>
 </html>
+
 
 
 
