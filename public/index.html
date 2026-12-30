@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -447,8 +447,13 @@
         const bookingsModal = document.getElementById('bookings-modal');
         const openAuth = () => {
             const fb = document.getElementById('auth-feedback');
-            fb.textContent = 'Login/cadastro em nuvem ainda não configurado no Firebase.';
-            fb.classList.remove('hidden');
+            if (!window.mottaAuth) {
+                fb.textContent = 'Carregando Firebase Auth...';
+                fb.classList.remove('hidden');
+            } else {
+                fb.textContent = '';
+                fb.classList.add('hidden');
+            }
             authModal.classList.remove('hidden');
         };
         document.getElementById('open-auth-modal-btn').addEventListener('click', openAuth);
@@ -462,3 +467,4 @@
     </script>
 </body>
 </html>
+
