@@ -492,7 +492,7 @@
         renderServices();
         updateSummary();
     </script>
-    <script type="module">
+        <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
         import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -515,45 +515,123 @@
         const authModal = document.getElementById("auth-modal");
         const fb = document.getElementById("auth-feedback");
         const form = document.getElementById("auth-form");
+        const tabLoginBtn = document.getElementById("tab-login-btn");
+        const tabSignupBtn = document.getElementById("tab-signup-btn");
+        const submitBtn = document.getElementById("auth-submit-btn");
+        const nameGroup = document.getElementById("auth-name-group");
+        const nameInput = document.getElementById("auth-name");
+        const newsGroup = document.getElementById("auth-newsletter-group");
+        const newsInput = document.getElementById("auth-newsletter");
+        const loggedPanel = document.getElementById("auth-logged-panel");
+        const userEmailEl = document.getElementById("auth-user-email");
         const logoutBtn = document.getElementById("auth-logout-btn");
+
+        function setAuthMode(mode) {
+            const nextMode = mode === "signup" ? "signup" : "login";
+            if (form) form.dataset.mode = nextMode;
+
+            if (nameInput) nameInput.required = false;
+            nameGroup?.classList.toggle("hidden", nextMode !== "signup");
+            newsGroup?.classList.toggle("hidden", nextMode !== "signup");
+
+            if (submitBtn) submitBtn.textContent = nextMode === "signup" ? "Cadastrar" : "Entrar";
+
+            tabLoginBtn?.classList.toggle("bg-cyan-500", nextMode === "login");
+            tabLoginBtn?.classList.toggle("text-slate-950", nextMode === "login");
+            tabLoginBtn?.classList.toggle("text-slate-300", nextMode !== "login");
+
+            tabSignupBtn?.classList.toggle("bg-cyan-500", nextMode === "signup");
+            tabSignupBtn?.classList.toggle("text-slate-950", nextMode === "signup");
+            tabSignupBtn?.classList.toggle("text-slate-300", nextMode !== "signup");
+
+            if (fb) {
+                fb.textContent = "";
+                fb.classList.add("hidden");
+            }
+        }
+
+        tabLoginBtn?.addEventListener("click", (e) => {
+            e.preventDefault();
+            setAuthMode("login");
+        });
+
+        tabSignupBtn?.addEventListener("click", (e) => {
+            e.preventDefault();
+            setAuthMode("signup");
+        });
+
+        setAuthMode("login");
 
         if (form) {
             form.addEventListener("submit", async (e) => {
                 e.preventDefault();
-                const mode = form.dataset.mode || "login";
+                const mode = form.dataset.mode === "signup" ? "signup" : "login";
                 const email = document.getElementById("auth-email").value.trim().toLowerCase();
                 const password = document.getElementById("auth-password").value;
+                const name = nameInput?.value.trim() || "";
+                const subscribe = Boolean(newsInput?.checked);
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = mode === "signup" ? "Cadastrando..." : "Entrando...";
+                }
+
                 try {
                     const cred = mode === "signup"
                         ? await createUserWithEmailAndPassword(auth, email, password)
                         : await signInWithEmailAndPassword(auth, email, password);
+
                     await setDoc(doc(db, "users", cred.user.uid), {
+                        name,
                         email,
                         updatedAt: serverTimestamp()
                     }, { merge: true });
-                    fb.textContent = mode === "signup" ? "Conta criada!" : "Login realizado!";
-                    fb.classList.remove("hidden");
-                    setTimeout(() => authModal.classList.add("hidden"), 600);
+
+                    if (mode === "signup" && subscribe) {
+                        await setDoc(doc(db, "newsletter_subscribers", encodeURIComponent(email)), {
+                            email,
+                            createdAt: serverTimestamp()
+                        }, { merge: true });
+                    }
+
+                    if (fb) {
+                        fb.textContent = mode === "signup" ? "Conta criada!" : "Login realizado!";
+                        fb.classList.remove("hidden");
+                    }
+                    form.reset();
+                    setAuthMode("login");
+                    setTimeout(() => authModal?.classList.add("hidden"), 600);
                 } catch (err) {
-                    fb.textContent = err.message || "Erro na autenticação.";
-                    fb.classList.remove("hidden");
+                    if (fb) {
+                        fb.textContent = err?.message || "Erro na autenticação.";
+                        fb.classList.remove("hidden");
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = (form.dataset.mode === "signup") ? "Cadastrar" : "Entrar";
+                    }
                 }
             });
         }
 
-        if (logoutBtn) {
-            logoutBtn.addEventListener("click", () => signOut(auth));
-        }
+        logoutBtn?.addEventListener("click", () => signOut(auth));
 
         onAuthStateChanged(auth, (user) => {
-            if (user && fb) {
-                fb.textContent = "";
-                fb.classList.add("hidden");
+            if (user) {
+                form?.classList.add("hidden");
+                loggedPanel?.classList.remove("hidden");
+                if (userEmailEl) userEmailEl.textContent = user.email || "";
+                if (fb) { fb.textContent = ""; fb.classList.add("hidden"); }
+            } else {
+                loggedPanel?.classList.add("hidden");
+                form?.classList.remove("hidden");
             }
         });
     </script>
 </body>
 </html>
+
 
 
 
