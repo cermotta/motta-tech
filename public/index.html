@@ -492,10 +492,21 @@
         renderServices();
         updateSummary();
     </script>
-        <script type="module">
+            <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBJ5mX70WXyRuWhrLFMyjCDvTYAskkDi5A",
@@ -513,6 +524,7 @@
         window.mottaDb = db;
 
         const authModal = document.getElementById("auth-modal");
+        const openAuthBtn = document.getElementById("open-auth-modal-btn");
         const fb = document.getElementById("auth-feedback");
         const form = document.getElementById("auth-form");
         const tabLoginBtn = document.getElementById("tab-login-btn");
@@ -525,6 +537,18 @@
         const loggedPanel = document.getElementById("auth-logged-panel");
         const userEmailEl = document.getElementById("auth-user-email");
         const logoutBtn = document.getElementById("auth-logout-btn");
+
+        function clearFeedback() {
+            if (!fb) return;
+            fb.textContent = "";
+            fb.classList.add("hidden");
+        }
+
+        function showFeedback(msg) {
+            if (!fb) return;
+            fb.textContent = msg;
+            fb.classList.remove("hidden");
+        }
 
         function setAuthMode(mode) {
             const nextMode = mode === "signup" ? "signup" : "login";
@@ -544,10 +568,7 @@
             tabSignupBtn?.classList.toggle("text-slate-950", nextMode === "signup");
             tabSignupBtn?.classList.toggle("text-slate-300", nextMode !== "signup");
 
-            if (fb) {
-                fb.textContent = "";
-                fb.classList.add("hidden");
-            }
+            clearFeedback();
         }
 
         tabLoginBtn?.addEventListener("click", (e) => {
@@ -581,31 +602,35 @@
                         ? await createUserWithEmailAndPassword(auth, email, password)
                         : await signInWithEmailAndPassword(auth, email, password);
 
-                    await setDoc(doc(db, "users", cred.user.uid), {
-                        name,
+                    const payload = {
                         email,
                         updatedAt: serverTimestamp()
-                    }, { merge: true });
+                    };
+                    if (name) payload.name = name;
+
+                    await setDoc(doc(db, "users", cred.user.uid), payload, { merge: true });
 
                     if (mode === "signup" && subscribe) {
-                        await setDoc(doc(db, "newsletter_subscribers", encodeURIComponent(email)), {
+                        const docId = encodeURIComponent(email);
+                        await setDoc(doc(db, "newsletter_subscribers", docId), {
                             email,
-                            createdAt: serverTimestamp()
+                            updatedAt: serverTimestamp()
                         }, { merge: true });
                     }
 
-                    if (fb) {
-                        fb.textContent = mode === "signup" ? "Conta criada!" : "Login realizado!";
-                        fb.classList.remove("hidden");
-                    }
+                    showFeedback(mode === "signup" ? "Conta criada!" : "Login realizado!");
                     form.reset();
                     setAuthMode("login");
                     setTimeout(() => authModal?.classList.add("hidden"), 600);
                 } catch (err) {
-                    if (fb) {
-                        fb.textContent = err?.message || "Erro na autenticação.";
-                        fb.classList.remove("hidden");
-                    }
+                    const code = err?.code || "";
+                    const messages = {
+                        "auth/email-already-in-use": "Este e-mail já está cadastrado. Use a aba Entrar.",
+                        "auth/invalid-credential": "E-mail ou senha inválidos.",
+                        "auth/weak-password": "A senha deve ter pelo menos 6 caracteres.",
+                        "permission-denied": "Sem permissão no Firestore para salvar os dados."
+                    };
+                    showFeedback(messages[code] || err?.message || "Erro na autenticação.");
                 } finally {
                     if (submitBtn) {
                         submitBtn.disabled = false;
@@ -615,22 +640,28 @@
             });
         }
 
-        logoutBtn?.addEventListener("click", () => signOut(auth));
+        logoutBtn?.addEventListener("click", async () => {
+            clearFeedback();
+            await signOut(auth);
+        });
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 form?.classList.add("hidden");
                 loggedPanel?.classList.remove("hidden");
                 if (userEmailEl) userEmailEl.textContent = user.email || "";
-                if (fb) { fb.textContent = ""; fb.classList.add("hidden"); }
+                if (openAuthBtn) openAuthBtn.textContent = user.email || "Minha Conta";
+                clearFeedback();
             } else {
                 loggedPanel?.classList.add("hidden");
                 form?.classList.remove("hidden");
+                if (openAuthBtn) openAuthBtn.textContent = "Entrar / Cadastrar";
             }
         });
     </script>
 </body>
 </html>
+
 
 
 
