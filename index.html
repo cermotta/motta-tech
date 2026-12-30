@@ -1,80 +1,464 @@
-<!-- Modal Área do Cliente -->
-<div id="auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="relative w-full max-w-md rounded-2xl border border-cyan-500/30 bg-[#0b1320] p-6 text-slate-100 shadow-2xl">
-        <button id="close-auth-modal-btn" type="button" aria-label="Fechar"
-            class="absolute right-4 top-4 rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white">
-            ✕
-        </button>
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motta Tech | Assistência Técnica &amp; Performance em Belém - PA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-        <h2 id="auth-modal-title" class="text-xl font-bold text-white">Área do Cliente</h2>
-        <p id="auth-modal-subtitle" class="mt-1 text-xs text-slate-400">
-            Acesse sua conta para salvar histórico e orçamentos na nuvem.
-        </p>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            bg: '#09090b',
+                            surface: '#111827',
+                            card: 'rgba(17, 24, 39, 0.72)',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(6, 182, 212, 0.25)',
+                        'neon-strong': '0 0 30px rgba(6, 182, 212, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
 
-        <!-- Abas Entrar / Criar Conta -->
-        <div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-900/80 p-1">
-            <button id="tab-login-btn" type="button"
-                class="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-950 transition">
-                Entrar
-            </button>
-            <button id="tab-signup-btn" type="button"
-                class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-300 transition hover:text-white">
-                Criar conta
-            </button>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f3f4f6;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.06) 0%, transparent 35%),
+                linear-gradient(to bottom, #09090b 0%, #0d1117 100%);
+        }
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.14);
+            transform: translateY(-2px);
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(5) hue-rotate(155deg);
+            cursor: pointer;
+        }
+        select option {
+            background-color: #09090b;
+            color: #f3f4f6;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .pulse-dot { animation: pulse-dot 2s infinite; }
+    </style>
+</head>
+<body class="font-sans antialiased bg-grid min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 p-[1px] shadow-neon">
+                    <div class="w-full h-full bg-[#09090b] rounded-[11px] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl tracking-tight text-white">Motta<span class="text-cyan-400">Tech</span></span>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-widest text-gray-400 -mt-1">Belém &bull; PA</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#servicos" class="hover:text-cyan-400 transition">Serviços</a>
+                <a href="#agendamento" class="hover:text-cyan-400 transition">Agendamento</a>
+                <a href="#como-funciona" class="hover:text-cyan-400 transition">Como Funciona</a>
+                <a href="#contato" class="hover:text-cyan-400 transition">Contato</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div id="auth-nav-guest" class="flex items-center gap-2">
+                    <button type="button" id="open-auth-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-gray-200 hover:text-cyan-300 font-medium text-xs sm:text-sm transition">
+                        <span class="hidden sm:inline">Entrar / Cadastrar</span>
+                        <span class="sm:hidden">Entrar</span>
+                    </button>
+                </div>
+
+                <div id="auth-nav-user" class="hidden flex items-center gap-2">
+                    <button type="button" id="open-bookings-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-medium text-xs sm:text-sm transition">
+                        <span>Meus Agendamentos</span>
+                    </button>
+                    <span id="nav-user-name" class="hidden xl:inline text-xs font-medium text-gray-300 max-w-[120px] truncate"></span>
+                    <button type="button" id="logout-btn" title="Sair da conta" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 text-xs text-gray-300 transition">Sair</button>
+                </div>
+
+                <a href="#agendamento" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold text-sm transition shadow-neon">
+                    Agendar Agora
+                </a>
+
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:bg-white/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <!-- Feedback (erros / sucesso) -->
-        <div id="auth-feedback"
-            class="mt-4 hidden rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-sm text-slate-200">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#09090b]/95 px-4 py-4 space-y-3">
+            <a href="#servicos" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Serviços e Preços</a>
+            <a href="#agendamento" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Agendamento Online</a>
+            <a href="#como-funciona" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Como Funciona</a>
+            <a href="#contato" class="mobile-link block py-2 text-gray-200 hover:text-cyan-400 font-medium">Contato</a>
         </div>
+    </header>
 
-        <!-- Formulário (Login / Cadastro) -->
-        <form id="auth-form" class="mt-4 space-y-3">
-            <div id="auth-name-group" class="hidden">
-                <label for="auth-name" class="mb-1 block text-xs font-medium text-slate-300">Nome completo</label>
-                <input id="auth-name" type="text" autocomplete="name" placeholder="Seu nome"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400">
+    <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-24 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-500/30 text-xs sm:text-sm font-medium text-cyan-300 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span>Atendimento em Belém - PA &bull; 09h às 17h</span>
             </div>
-
-            <div>
-                <label for="auth-email" class="mb-1 block text-xs font-medium text-slate-300">E-mail</label>
-                <input id="auth-email" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400">
-            </div>
-
-            <div>
-                <label for="auth-password" class="mb-1 block text-xs font-medium text-slate-300">Senha</label>
-                <input id="auth-password" type="password" required minlength="6" autocomplete="current-password"
-                    placeholder="Mínimo 6 caracteres"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400">
-            </div>
-
-            <label id="auth-newsletter-group" class="hidden flex items-start gap-2 pt-1 text-xs text-slate-300">
-                <input id="auth-newsletter" type="checkbox" checked
-                    class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-500">
-                <span>Quero receber novidades, dicas e promoções da Motta Tech por e-mail.</span>
-            </label>
-
-            <button id="auth-submit-btn" type="submit"
-                class="w-full rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60">
-                Entrar
-            </button>
-        </form>
-
-        <!-- Área exibida quando o usuário já está logado -->
-        <div id="auth-logged-panel" class="mt-4 hidden space-y-3 rounded-xl border border-cyan-500/20 bg-slate-900/70 p-4">
-            <div>
-                <p class="text-xs text-slate-400">Conectado como</p>
-                <p id="auth-user-email" class="text-sm font-semibold text-white"></p>
-            </div>
-            <button id="auth-logout-btn" type="button"
-                class="w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-300 transition hover:bg-rose-500/20">
-                Sair da conta
-            </button>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                Assistência Técnica Especializada &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Performance</span> em Belém - PA
+            </h1>
+            <p class="mt-6 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
+                Preços sugeridos de <strong class="text-gray-200">mão de obra</strong>. Peças de reposição ou upgrade são orçadas via <strong class="text-emerald-400">WhatsApp</strong>.
+            </p>
         </div>
+    </section>
 
-        <p class="mt-4 text-center text-xs text-slate-400">
-            O agendamento via WhatsApp continua funcionando normalmente sem login.
-        </p>
+    <section id="servicos" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Tabela de Preços</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Serviços &amp; Mão de Obra</h2>
+            </div>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="py-16 border-t border-white/5 bg-[#0b0f17]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card rounded-2xl p-6">
+                <div class="font-display font-bold text-cyan-400 text-lg mb-2">01. Escolha e Agende</div>
+                <p class="text-sm text-gray-400">Dia e horário entre 09h e 17h.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="font-display font-bold text-emerald-400 text-lg mb-2">02. Confirmação</div>
+                <p class="text-sm text-gray-400">Recebo seu pedido e orço peças no WhatsApp.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="font-display font-bold text-cyan-400 text-lg mb-2">03. Execução</div>
+                <p class="text-sm text-gray-400">Serviço técnico com limpeza e transparência.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <div class="font-display font-bold text-emerald-400 text-lg mb-2">04. Entrega</div>
+                <p class="text-sm text-gray-400">Equipamento testado e pronto para uso.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="agendamento" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Agendamento Online</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Reserve Seu Horário</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <form id="booking-form" class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div id="booking-auth-hint" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-xs text-gray-300">
+                        <span>Agendamento liberado como convidado, sem necessidade de conta.</span>
+                        <button type="button" id="hint-open-auth-btn" class="text-cyan-400 hover:text-cyan-300 font-semibold">Entrar / Cadastrar (Opcional)</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-name" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Nome Completo *</label>
+                            <input type="text" id="client-name" required placeholder="Ex.: João Silva" class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label for="client-whatsapp" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Seu WhatsApp *</label>
+                            <input type="tel" id="client-whatsapp" required placeholder="Ex.: (91) 98888-7777" class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-email" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">E-mail (Opcional)</label>
+                            <input type="email" id="client-email" placeholder="seuemail@exemplo.com" class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label for="client-neighborhood" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Bairro / Região (Belém) *</label>
+                            <input type="text" id="client-neighborhood" required placeholder="Ex.: Souza, Marco, Nazaré..." class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="service-select" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Serviço Desejado *</label>
+                            <select id="service-select" required class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none"></select>
+                        </div>
+                        <div>
+                            <label for="device-type" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Tipo de Equipamento *</label>
+                            <select id="device-type" required class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                                <option value="Notebook">Notebook</option>
+                                <option value="PC Desktop">PC Desktop</option>
+                                <option value="PC Gamer">PC Gamer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="booking-date" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Data Desejada *</label>
+                            <input type="date" id="booking-date" required class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Horário (09h às 17h) *</label>
+                            <select id="booking-time" required class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none">
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="booking-notes" class="block text-xs font-medium text-gray-300 mb-1.5 uppercase">Observações / Peças p/ Orçar</label>
+                        <textarea id="booking-notes" rows="3" class="w-full rounded-xl bg-[#09090b]/80 border border-white/10 focus:border-cyan-400 px-4 py-3 text-sm text-white outline-none resize-none"></textarea>
+                    </div>
+
+                    <div id="form-feedback" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+                    <button type="submit" id="submit-booking-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-gray-950 font-bold text-sm sm:text-base transition shadow-neon">
+                        Confirmar Agendamento
+                    </button>
+
+                    <div id="post-booking-whatsapp" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center space-y-3">
+                        <p class="text-sm text-emerald-200 font-medium">Mensagem pronta. Finalize no WhatsApp:</p>
+                        <a id="whatsapp-final-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-500 text-gray-950 font-bold text-sm">
+                            Abrir WhatsApp Agora
+                        </a>
+                    </div>
+                </form>
+
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/25 lg:sticky lg:top-28 space-y-4 text-sm">
+                    <h3 class="font-display font-bold text-lg text-white pb-3 border-b border-white/10">Resumo do Agendamento</h3>
+                    <div class="flex justify-between"><span class="text-gray-400">Serviço:</span><span id="summary-service" class="text-white font-medium">-</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Equipamento:</span><span id="summary-device" class="text-gray-200">Notebook</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Data e Horário:</span><span id="summary-datetime" class="text-cyan-300">-</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Bairro:</span><span id="summary-neighborhood" class="text-gray-200">Belém - PA</span></div>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                        <span class="text-gray-300">Mão de obra estimada:</span>
+                        <span id="summary-price" class="font-display font-bold text-2xl text-emerald-400">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md rounded-2xl p-6 border border-cyan-500/30 relative">
+            <button type="button" id="close-auth-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Área do Cliente</h3>
+            <div id="auth-feedback" class="hidden mb-4 rounded-xl border px-3.5 py-2.5 text-xs"></div>
+            <p class="text-xs text-gray-400">O agendamento via WhatsApp funciona sem login. Ative o Firebase apenas quando quiser salvar histórico na nuvem.</p>
+        </div>
     </div>
-</div>
+
+    <div id="bookings-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-2xl rounded-2xl p-6 border border-emerald-500/30 relative">
+            <button type="button" id="close-bookings-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Meus Agendamentos</h3>
+            <div id="bookings-list" class="text-sm text-gray-400">Sem histórico configurado no momento.</div>
+        </div>
+    </div>
+
+    <footer id="contato" class="mt-auto border-t border-white/10 bg-[#050507] py-10 text-center text-sm text-gray-400">
+        Desenvolvido por <span class="text-cyan-400 font-semibold">Eduardo Motta</span> &bull; Motta Tech — Belém, PA
+    </footer>
+
+    <!-- Script principal (nunca bloqueado por Firebase) -->
+    <script>
+        const WHATSAPP_NUMBER = "5591982079997";
+
+        const SERVICES = [
+            { id: "formatacao", title: "Formatação Completa com Backup", desc: "Windows 10/11 + Drivers + Backup básico.", price: "R$ 100,00", tag: "Mais procurado", details: null },
+            { id: "limpeza", title: "Limpeza Física + Troca de Pasta Térmica", desc: "Higienização interna e pasta térmica.", price: "R$ 120,00", tag: "Recomendado", details: null },
+            { id: "otimizacao", title: "Otimização de Sistema", desc: "Ajustes avançados no Windows para jogos e produtividade.", price: "R$ 80,00", tag: "Performance", details: ["Debloat e remoção de apps inúteis", "Limpeza de temporários e cache", "Ajuste de plano de energia e latência", "Verificação SFC / DISM"] },
+            { id: "upgrade", title: "Upgrade de SSD / Memória RAM", desc: "Instalação física e ajustes do sistema.", price: "R$ 90,00", tag: "Upgrade", details: null },
+            { id: "montagem", title: "Montagem Completa de PC", desc: "Montagem com organização de cabos.", price: "R$ 180,00", tag: "PC Gamer", details: null },
+            { id: "diagnostico", title: "Diagnóstico Técnico Completo", desc: "Laudo técnico com orçamento transparente.", price: "R$ 50,00", tag: "Abatível", details: ["Teste S.M.A.R.T. de SSD/HD", "Teste de memória RAM", "Temperaturas sob carga", "Estabilidade da fonte"] },
+            { id: "rede", title: "Configuração de Rede / Wi-Fi", desc: "Roteador, repetidor e sinal.", price: "R$ 75,00", tag: "Rede", details: null },
+            { id: "virus", title: "Remoção de Vírus e Malware", desc: "Varredura e limpeza de ameaças.", price: "R$ 70,00", tag: "Segurança", details: null }
+        ];
+
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceSelect = document.getElementById('service-select');
+        const deviceSelect = document.getElementById('device-type');
+        const bookingDate = document.getElementById('booking-date');
+        const bookingTime = document.getElementById('booking-time');
+        const clientNeighborhood = document.getElementById('client-neighborhood');
+        const bookingForm = document.getElementById('booking-form');
+
+        const todayISO = new Date().toISOString().split('T')[0];
+        bookingDate.min = todayISO;
+        bookingDate.value = todayISO;
+
+        function formatDateBR(iso) {
+            if (!iso) return '-';
+            const [y, m, d] = iso.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            serviceSelect.innerHTML = '';
+
+            SERVICES.forEach((s) => {
+                const detailsHtml = s.details ? `
+                    <div class="mb-4">
+                        <button type="button" class="toggle-details-btn w-full text-left px-3 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-xs font-semibold text-cyan-300">Ver o que inclui</button>
+                        <ul class="details-panel hidden mt-2 space-y-1.5 text-xs text-gray-300 bg-[#09090b]/75 p-3 rounded-xl border border-white/10">
+                            ${s.details.map(i => `<li>&#10003; ${i}</li>`).join('')}
+                        </ul>
+                    </div>` : '';
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-6 flex flex-col h-full';
+                card.innerHTML = `
+                    <span class="self-start px-2.5 py-1 rounded-full text-[11px] bg-white/5 border border-white/10 text-gray-300 mb-3">${s.tag}</span>
+                    <h3 class="font-display font-bold text-lg text-white">${s.title}</h3>
+                    <p class="text-sm text-gray-400 mt-2 mb-4 flex-grow">${s.desc}</p>
+                    ${detailsHtml}
+                    <div class="pt-4 border-t border-white/10 mt-auto">
+                        <div class="font-display font-bold text-xl text-emerald-400 mb-3">${s.price}</div>
+                        <button type="button" data-id="${s.id}" class="select-service-btn w-full py-2.5 rounded-xl bg-white/5 hover:bg-cyan-500 text-cyan-300 hover:text-gray-950 border border-cyan-500/30 font-semibold text-sm transition">Selecionar / Agendar</button>
+                    </div>`;
+                servicesGrid.appendChild(card);
+
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = `${s.title} (${s.price})`;
+                serviceSelect.appendChild(opt);
+            });
+
+            const outro = document.createElement('option');
+            outro.value = 'outro';
+            outro.textContent = 'Outro / Orçamento de Peças';
+            serviceSelect.appendChild(outro);
+
+            document.querySelectorAll('.select-service-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    serviceSelect.value = btn.getAttribute('data-id');
+                    updateSummary();
+                    document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('.toggle-details-btn').forEach(btn => {
+                btn.addEventListener('click', () => btn.nextElementSibling.classList.toggle('hidden'));
+            });
+        }
+
+        function updateSummary() {
+            const s = SERVICES.find(item => item.id === serviceSelect.value);
+            document.getElementById('summary-service').textContent = s ? s.title : 'Outro / Orçamento de Peças';
+            document.getElementById('summary-price').textContent = s ? s.price : 'Sob orçamento';
+            document.getElementById('summary-device').textContent = deviceSelect.value;
+            document.getElementById('summary-datetime').textContent = `${formatDateBR(bookingDate.value)} às ${bookingTime.value}`;
+            document.getElementById('summary-neighborhood').textContent = clientNeighborhood.value.trim() || 'Belém - PA';
+        }
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const whatsapp = document.getElementById('client-whatsapp').value.trim();
+            const neighborhood = clientNeighborhood.value.trim();
+            const s = SERVICES.find(item => item.id === serviceSelect.value);
+            const serviceName = s ? s.title : 'Outro / Orçamento de Peças';
+            const servicePrice = s ? s.price : 'Sob orçamento no WhatsApp';
+            const notes = document.getElementById('booking-notes').value.trim();
+
+            const lines = [
+                'Olá *Motta Tech*! Gostaria de agendar um atendimento:',
+                '',
+                `*Nome:* ${name}`,
+                `*WhatsApp:* ${whatsapp}`,
+                `*Bairro (Belém):* ${neighborhood}`,
+                `*Equipamento:* ${deviceSelect.value}`,
+                `*Serviço:* ${serviceName}`,
+                `*Mão de obra estimada:* ${servicePrice}`,
+                `*Data:* ${formatDateBR(bookingDate.value)}`,
+                `*Horário:* ${bookingTime.value}`
+            ];
+            if (notes) lines.push(`*Observações / Peças:* ${notes}`);
+            lines.push('', '_Ciente de que peças de reposição/upgrade são orçadas separadamente._');
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+            const link = document.getElementById('whatsapp-final-link');
+            link.href = url;
+            document.getElementById('post-booking-whatsapp').classList.remove('hidden');
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        [serviceSelect, deviceSelect, bookingDate, bookingTime, clientNeighborhood].forEach(el => {
+            el.addEventListener('input', updateSummary);
+            el.addEventListener('change', updateSummary);
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+
+        const authModal = document.getElementById('auth-modal');
+        const bookingsModal = document.getElementById('bookings-modal');
+        const openAuth = () => {
+            const fb = document.getElementById('auth-feedback');
+            fb.textContent = 'Login/cadastro em nuvem ainda não configurado no Firebase.';
+            fb.classList.remove('hidden');
+            authModal.classList.remove('hidden');
+        };
+        document.getElementById('open-auth-modal-btn').addEventListener('click', openAuth);
+        document.getElementById('hint-open-auth-btn').addEventListener('click', openAuth);
+        document.getElementById('close-auth-modal-btn').addEventListener('click', () => authModal.classList.add('hidden'));
+        document.getElementById('open-bookings-modal-btn').addEventListener('click', () => bookingsModal.classList.remove('hidden'));
+        document.getElementById('close-bookings-modal-btn').addEventListener('click', () => bookingsModal.classList.add('hidden'));
+
+        renderServices();
+        updateSummary();
+    </script>
+</body>
+</html>
